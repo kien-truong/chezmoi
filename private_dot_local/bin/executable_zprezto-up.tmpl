@@ -4,10 +4,18 @@ set -euo pipefail
 
 ZPREZTODIR="${ZPREZTODIR:-"$HOME/.zprezto"}"
 
-cd "$ZPREZTODIR"
+pushd "$ZPREZTODIR"
 
-git pull upstream master
+UPSTREAM_REPO="https://github.com/sorin-ionescu/prezto.git"
+
+git remote set-url upstream "$UPSTREAM_REPO" 2>/dev/null || git remote add upstream "$UPSTREAM_REPO"
+
+git pull --no-rebase upstream master
 
 git submodule sync --recursive
 
 git submodule update --init --recursive
+
+git push
+
+popd
